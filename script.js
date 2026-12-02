@@ -111,14 +111,46 @@ const DN=[
 ];
 const nm=w=>'{'+w+'}',nmc=c=>T[c.t][1]+(c.v?' '+c.v*100:''),lg=(t,w)=>{S.log.push([t,w]);if(S.log.length>70)S.log.shift()};
 const rank=c=>c.t=='atk'?10+c.v*3:c.t=='def'?8+c.v*2:c.t=='time'?15:c.t=='maxhp'?14:c.t=='swap'?11:c.t=='retry'?10:c.t=='drain'?9:c.t=='pwr'?8:c.t=='deb'?7:6;
-const key=c=>c.t+c.v,spread=a=>{shuf(a);for(let i=1;i<a.length;i++){const ok=c=>![1,2,3].some(d=>i-d>=0&&key(a[i-d])==key(c));if(!ok(a[i])){const j=a.findIndex((c,x)=>x>i&&ok(c));if(j>0){[a[i],a[j]]=[a[j],a[i]]}}}return a};
+const RARE_TYPES=new Set(['time','drain','maxhp']);
+const isRare=c=>RARE_TYPES.has(c.t);
+const isMed=c=>c.t=='swap'||c.t=='retry'||c.t=='deb'||c.t=='buff'||(c.t=='atk'&&c.v==3)||(c.t=='def'&&c.v==2);
+const key=c=>c.t+c.v;
+function spread(a){
+ const basics=shuf(a.filter(c=>!isRare(c)&&!isMed(c)));
+ const meds=shuf(a.filter(c=>isMed(c)));
+ const rares=shuf(a.filter(c=>isRare(c)));
+ for(let i=1;i<basics.length;i++){
+  if(key(basics[i])==key(basics[i-1])){
+   const j=basics.findIndex((c,x)=>x>i&&key(c)!=key(basics[i-1]));
+   if(j>0)[basics[i],basics[j]]=[basics[j],basics[i]];
+  }
+ }
+ const deck=[...basics];
+ if(meds.length){
+  const baseLen=deck.length,step=baseLen/meds.length;
+  meds.forEach((m,idx)=>{
+   const lo=Math.floor(idx*step),hi=Math.max(lo,Math.floor((idx+1)*step)-1);
+   const pos=Math.min(deck.length,lo+Math.floor(Math.random()*(Math.max(0,Math.min(baseLen,hi)-lo)+1))+idx);
+   deck.splice(pos,0,m);
+  });
+ }
+ if(rares.length){
+  const usable=Math.max(rares.length*14,deck.length-5),step=usable/rares.length;
+  rares.forEach((r,idx)=>{
+   const lo=Math.floor(idx*step),hi=Math.max(lo,Math.floor((idx+1)*step)-1);
+   const pos=Math.min(deck.length,lo+Math.floor(Math.random()*(Math.max(0,hi-lo)+1))+idx);
+   deck.splice(pos,0,r);
+  });
+ }
+ return deck;
+}
 
-/* Distribusi Dek: Basic (10-13), Sedang (5-7), Langka/Time (2) */
+/* Distribusi Dek (108 kartu): Basic 78 (72,2%), Sedang 24 (22,2%), Langka 6 (5,6%) */
 const DECK=[
- ['atk',1,13],['atk',2,10],['atk',3,5],
- ['def',1,10],['def',2,6],
- ['deb',0,7],['buff',0,7],['pwr',0,10],
- ['swap',0,5],['retry',0,5],
+ ['atk',1,22],['atk',2,18],['atk',3,4],
+ ['def',1,20],['def',2,4],
+ ['deb',0,5],['buff',0,5],['pwr',0,18],
+ ['swap',0,3],['retry',0,3],
  ['drain',0,2],['maxhp',0,2],['time',0,2]
 ];
 const mk=()=>{let id=0,d=[];DECK.forEach(([t,v,n])=>{for(let i=0;i<n;i++)d.push({id:++id,t,v})});return spread(d)};
@@ -218,7 +250,7 @@ const sc=(w,cs,B=S)=>{
 };
 const plays=(w,B=S)=>{const h=S.hand[w],r=[],add=cs=>{if(val(cs))r.push({cs,s:sc(w,cs,B)})};h.forEach((a,i)=>{add([a]);h.forEach((b,j)=>{if(j>i){add([a,b]);h.forEach((c,k)=>{if(k>j)add([a,b,c])})}})});return r};
 
-function pull(w){if(!S.deck.length&&S.disc.length){S.deck=spread(S.disc);S.disc=[];lg('Discard Pile dikocok menjadi dek baru');sfx('shuf')}if(!S.deck.length)return 0;const L=S.deck.length;let bi=L-1,bs=1e9;for(let x=0;x<Math.min(5,L);x++){const q=S.deck[L-1-x],s=S.hand[w].filter(h=>key(h)==key(q)).length+Math.random()*.9;if(s<bs){bs=s;bi=L-1-x}}const c=S.deck.splice(bi,1)[0];c.n=1;S.hand[w].push(c);return 1}
+function pull(w){if(!S.deck.length&&S.disc.length){S.deck=spread(S.disc);S.disc=[];lg('Discard Pile dikocok menjadi dek baru');sfx('shuf')}if(!S.deck.length)return 0;const c=S.deck.pop();c.n=1;S.hand[w].push(c);return 1}
 function dr(w,n){const o=w=='p'?'a':'p';let a=0,b=0;sfx('draw');while(n-->0)a+=pull(w);for(let i=0;i<a;i++)b+=pull(o);lg(`${nm(w)} ambil ${a} kartu, ${nm(o)} otomatis ambil ${b} kartu (Shared Draw)`,w)}
 function fix(){if(MODE=='ai')while(S.hand.a.length>10){const c=S.hand.a.sort((x,y)=>rank(x)-rank(y)).shift();S.disc.push(c);lg(`{a} membuang ${nmc(c)} (batas 10 kartu)`,'a')}S.mode=S.hand.p.length>10?'p':S.hand.a.length>10?'a':0}
 function chkEmpty(){['p','a'].forEach(w=>{if(!S.hand[w].length){lg(`${nm(w)} kehabisan kartu di tangan`,w);dr(w,7)}})}

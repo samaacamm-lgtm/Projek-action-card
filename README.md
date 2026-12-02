@@ -15,7 +15,7 @@
   * **Extreme:** Mirip seperti *Hard*, ditambah kemampuan membaca kartu di tanganmu dan memperhitungkan serangan balasan.
 * **⚔️ Player vs Player (PvP):** Bermain bersama teman di dua perangkat berbeda secara *real-time* cukup dengan membuat ruangan (*room*) dan membagikan **kode 8 digit**.
 * **🛡️ Sistem 11 Hero & Health Card:** Pilih Hero dengan status HP dan efek *Game Start* unik (seperti *The Colossal Tank*, *The Saboteur*, *The Alchemist*, *The Trickster*, *The Leech*, *The Gambler*, dan *The Warden*).
-* **🃏 Mekanik Kartu & Stack:** Kelola 84 kartu aksi (**Attack**, **Defense**, **Debuff**, **Buff**, **Power Up**, **Swap**, **Retry**, **Pool Drain**, **Max HP**, dan **Time**) dengan sistem *Shared Draw* serta log pertarungan langsung.
+* **🃏 Mekanik Kartu & Stack:** Kelola 108 kartu aksi (**Attack**, **Defense**, **Debuff**, **Buff**, **Power Up**, **Swap**, **Retry**, **Pool Drain**, **Max HP**, dan **Time**) dengan sistem *Shared Draw* serta log pertarungan langsung.
 * **📖 Panduan Lengkap:** Dilengkapi menu **Cara Bermain** dan **Panduan Kartu** langsung di dalam game untuk memudahkan pemain baru.
 
 ---
