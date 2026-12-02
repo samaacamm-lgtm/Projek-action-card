@@ -11,11 +11,11 @@
 * **🤖 Player vs AI:** Tantang bot dengan 4 tingkat kesulitan yang berbeda:
   * **Easy:** Bot sering memilih secara acak, terkadang melewatkan giliran, dan tidak memakai *stack*.
   * **Normal:** Bot bermain wajar namun terkadang meleset dan tidak memakai *stack Time*.
-  * **Hard:** Bot memperhitungkan hasil tiap kemungkinan langkah, termasuk *stack Buff* dan *Time*.
+  * **Hard:** Bot memperhitungkan hasil tiap kemungkinan langkah, termasuk *stack Buff*, *Power Up*, dan *Time*.
   * **Extreme:** Mirip seperti *Hard*, ditambah kemampuan membaca kartu di tanganmu dan memperhitungkan serangan balasan.
 * **⚔️ Player vs Player (PvP):** Bermain bersama teman di dua perangkat berbeda secara *real-time* cukup dengan membuat ruangan (*room*) dan membagikan **kode 8 digit**.
-* **🛡️ Sistem Hero & Health Card:** Pilih Hero dengan status HP dan jumlah *Health Card* tertentu (seperti *The Colossal Tank* dan *The Saboteur*).
-* **🃏 Mekanik Kartu & Stack:** Kelola kartu **Attack**, **Defense**, **Debuff**, **Buff**, dan **Time** dengan sistem *Shared Draw* serta log pertarungan langsung.
+* **🛡️ Sistem 11 Hero & Health Card:** Pilih Hero dengan status HP dan efek *Game Start* unik (seperti *The Colossal Tank*, *The Saboteur*, *The Alchemist*, *The Trickster*, *The Leech*, *The Gambler*, dan *The Warden*).
+* **🃏 Mekanik Kartu & Stack:** Kelola 84 kartu aksi (**Attack**, **Defense**, **Debuff**, **Buff**, **Power Up**, **Swap**, **Retry**, **Pool Drain**, **Max HP**, dan **Time**) dengan sistem *Shared Draw* serta log pertarungan langsung.
 * **📖 Panduan Lengkap:** Dilengkapi menu **Cara Bermain** dan **Panduan Kartu** langsung di dalam game untuk memudahkan pemain baru.
 
 ---
